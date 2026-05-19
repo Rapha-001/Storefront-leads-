@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8" />
+
+<meta
+  name="viewport"
+  content="width=device-width, initial-scale=1.0"
+/>
+
+<title>UniMart Storefronts</title>
+
+<style>
+
+/* ---------------- ROOT ---------------- */
+
+:root{
+
+  --text:#111111;
+  --gray:#6b7280;
+  --border:#e5e7eb;
+  --bg:#ffffff;
+
+  --gradient:
+  linear-gradient(
+    135deg,
+    #7c3aed,
+    #3b82f6,
+    #ec4899
+  );
+
+}
+
+/* ---------------- RESET ---------------- */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+
+  font-family:
+  Inter,
+  Arial,
+  sans-serif;
+
+  background:var(--bg);
+
+  color:var(--text);
+
+  overflow-x:hidden;
+
+}
+
+/* ---------------- CONTAINER ---------------- */
+
+.container{
+
+  width:100%;
+  margin:auto;
+  padding-inline:16px;
+
+}
+
+@media(min-width:768px){
+
+  .container{
+
+    max-width:900px;
+    padding-inline:24px;
+
+  }
+
+}
+
+@media(min-width:1200px){
+
+  .container{
+
+    max-width:1180px;
+    padding-inline:32px;
+
+  }
+
+}
+
+/* ---------------- NAV ---------------- */
+
+.nav{
+
+  position:sticky;
+  top:0;
+  z-index:100;
+
+  backdrop-filter:blur(14px);
+
+  background:
+  rgba(255,255,255,0.82);
+
+  border-bottom:
+  1px solid var(--border);
+
+}
+
+.nav-inner{
+
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+
+  padding:16px 0;
+
+}
+
+.brand{
+
+  display:flex;
+  align-items:center;
+  gap:10px;
+
+  font-size:15px;
+  font-weight:700;
+
+}
+
+.brand-dot{
+
+  width:12px;
+  height:12px;
+
+  border-radius:50%;
+
+  background:var(--gradient);
+
+}
+
+.btn{
+
+  border:none;
+  outline:none;
+
+  cursor:pointer;
+
+  border-radius:14px;
+
+  font-weight:600;
+  font-size:14px;
+
+  transition:0.25s ease;
+
+}
+
+.btn-primary{
+
+  padding:
+  12px 18px;
+
+  background:var(--gradient);
+
+  color:white;
+
+  box-shadow:
+  0 10px 25px
+  rgba(124,58,237,0.18);
+
+}
+
+.btn-primary:hover{
+  transform:translateY(-2px);
+}
+
+/* ---------------- HERO ---------------- */
+
+.hero{
+
+  position:relative;
+
+  overflow:hidden;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  padding:
+  72px 16px
+  56px;
+
+}
+
+@media(min-width:768px){
+
+  .hero{
+
+    padding:
+    90px 24px
+    70px;
+
+  }
+
+}
+
+@media(min-width:1200px){
+
+  .hero{
+
+    min-height:82vh;
+
+    padding:
+    110px 32px
+    90px;
+
+  }
+
+}
+
+.hero-inner{
+
+  width:100%;
+
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+
+  text-align:center;
+
+  position:relative;
+  z-index:2;
+
+}
+
+.banner{
+
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+
+  margin-bottom:22px;
+
+  padding:
+  10px 18px;
+
+  border-radius:999px;
+
+  background:
+  rgba(124,58,237,0.08);
+
+  border:
+  1px solid
+  rgba(124,58,237,0.14);
+
+  color:#7c3aed;
+
+  font-size:14px;
+  font-weight:600;
+
+}
+
+.hero h1{
+
+  font-size:
+  clamp(
+    2.4rem,
+    8vw,
+    5rem
+  );
+
+  line-height:1.02;
+
+  max-width:920px;
+
+  font-weight:800;
+
+  letter-spacing:-2px;
+
+  margin-bottom:20px;
+
+}
+
+.hero p{
+
+  width:100%;
+  max-width:680px;
+
+  color:var(--gray);
+
+  font-size:
+  clamp(
+    1rem,
+    2vw,
+    1.15rem
+  );
+
+  line-height:1.7;
+
+  margin-bottom:30px;
+
+}
+
+.cta-row{
+
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+
+  gap:14px;
+
+  margin-bottom:26px;
+
+}
+
+.trust{
+
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+
+  gap:12px;
+
+}
+
+.trust span{
+
+  border:
+  1px solid var(--border);
+
+  border-radius:999px;
+
+  background:white;
+
+  padding:
+  10px 14px;
+
+  font-size:13px;
+
+  color:var(--gray);
+
+}
+
+/* ---------------- BLOBS ---------------- */
+
+.blob{
+
+  position:absolute;
+
+  border-radius:50%;
+
+  filter:blur(90px);
+
+  opacity:0.18;
+
+}
+
+.blob1{
+
+  width:320px;
+  height:320px;
+
+  background:#7c3aed;
+
+  top:-120px;
+  left:-120px;
+
+}
+
+.blob2{
+
+  width:320px;
+  height:320px;
+
+  background:#3b82f6;
+
+  right:-120px;
+  bottom:-120px;
+
+}
+
+.blob3{
+
+  width:240px;
+  height:240px;
+
+  background:#ec4899;
+
+  top:40%;
+  left:50%;
+
+}
+
+/* ---------------- SECTION ---------------- */
+
+.section{
+
+  padding:
+  clamp(56px,8vw,80px)
+  0;
+
+}
+
+.gray{
+  background:#f9fafb;
+}
+
+.section-title{
+
+  text-align:center;
+
+  margin-bottom:48px;
+
+}
+
+.section-title h2{
+
+  font-size:
+  clamp(
+    2rem,
+    5vw,
+    3rem
+  );
+
+  letter-spacing:-1px;
+
+  margin-bottom:14px;
+
+}
+
+.section-title p{
+
+  max-width:650px;
+
+  margin:auto;
+
+  line-height:1.7;
+
+  color:var(--gray);
+
+}
+
+/* ---------------- GRID ---------------- */
+
+.grid{
+
+  display:grid;
+
+  grid-template-columns:
+  repeat(
+    auto-fit,
+    minmax(
+      min(100%,240px),
+      1fr
+    )
+  );
+
+  gap:18px;
+
+}
+
+.card{
+
+  background:white;
+
+  border:
+  1px solid var(--border);
+
+  border-radius:24px;
+
+  padding:24px;
+
+  transition:0.25s ease;
+
+}
+
+.card:hover{
+  transform:translateY(-4px);
+}
+
+.card h3{
+
+  margin-bottom:12px;
+
+  font-size:18px;
+
+}
+
+.card p{
+
+  color:var(--gray);
+
+  line-height:1.7;
+
+}
+
+/* ---------------- FORM ---------------- */
+
+.form-wrap{
+
+  width:100%;
+  max-width:760px;
+
+  margin:auto;
+
+}
+
+.form{
+
+  display:flex;
+  flex-direction:column;
+
+  gap:18px;
+
+  background:white;
+
+  border:
+  1px solid var(--border);
+
+  border-radius:28px;
+
+  padding:26px;
+
+  box-shadow:
+  0 10px 40px
+  rgba(0,0,0,0.04);
+
+}
+
+.field{
+
+  display:flex;
+  flex-direction:column;
+
+  gap:12px;
+
+}
+
+.field label{
+
+  font-size:15px;
+  font-weight:600;
+
+}
+
+input,
+textarea,
+select{
+
+  width:100%;
+
+  border:
+  1px solid var(--border);
+
+  border-radius:16px;
+
+  padding:
+  14px 16px;
+
+  outline:none;
+
+  font-size:15px;
+
+  transition:0.2s ease;
+
+  background:white;
+
+}
+
+input:focus,
+textarea:focus,
+select:focus{
+
+  border-color:#7c3aed;
+
+}
+
+textarea{
+
+  min-height:120px;
+
+  resize:vertical;
+
+}
+
+/* ---------------- CHECKBOX ---------------- */
+
+.checkbox-grid{
+
+  display:flex;
+  flex-wrap:wrap;
+
+  gap:12px;
+
+}
+
+.checkbox-pill{
+  position:relative;
+}
+
+.checkbox-pill input{
+
+  position:absolute;
+  opacity:0;
+
+}
+
+.checkbox-pill label{
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  padding:
+  12px 16px;
+
+  border-radius:999px;
+
+  border:
+  1px solid var(--border);
+
+  background:white;
+
+  cursor:pointer;
+
+  font-size:14px;
+  font-weight:500;
+
+  transition:0.2s ease;
+
+}
+
+.checkbox-pill input:checked + label{
+
+  background:var(--gradient);
+
+  color:white;
+
+  border-color:transparent;
+
+}
+
+/* ---------------- SUCCESS ---------------- */
+
+.success{
+
+  display:none;
+
+  text-align:center;
+
+  padding:40px 20px;
+
+  background:white;
+
+  border:
+  1px solid var(--border);
+
+  border-radius:24px;
+
+}
+
+.success h3{
+
+  font-size:28px;
+
+  margin-bottom:12px;
+
+}
+
+.success p{
+
+  color:var(--gray);
+
+  line-height:1.7;
+
+}
+
+/* ---------------- FOOTER ---------------- */
+
+footer{
+
+  text-align:center;
+
+  padding:40px 20px;
+
+  color:var(--gray);
+
+  font-size:14px;
+
+}
+
+@media(max-width:480px){
+
+  .hero h1{
+
+    letter-spacing:-1px;
+
+  }
+
+  .checkbox-pill{
+
+    width:100%;
+
+  }
+
+  .checkbox-pill label{
+
+    width:100%;
+
+  }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAV -->
+
+<nav class="nav">
+
+  <div class="container">
+
+    <div class="nav-inner">
+
+      <div class="brand">
+
+        <div class="brand-dot"></div>
+
+        UniMart Storefronts
+
+      </div>
+
+      <button
+        class="btn btn-primary"
+        onclick="scrollToForm()"
+      >
+        Join Waitlist
+      </button>
+
+    </div>
+
+  </div>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+  <div class="blob blob1"></div>
+  <div class="blob blob2"></div>
+  <div class="blob blob3"></div>
+
+  <div class="container">
+
+    <div class="hero-inner">
+
+      <div class="banner">
+        UniMart presents
+      </div>
+
+      <h1>
+        Turn your WhatsApp business into a real storefront
+      </h1>
+
+      <p>
+        Display products, collect orders, and manage customers
+        with one clean mobile link.
+      </p>
+
+      <div class="cta-row">
+
+        <button
+          class="btn btn-primary"
+          onclick="scrollToForm()"
+        >
+          Join Early Access
+        </button>
+
+      </div>
+
+      <div class="trust">
+
+        <span>
+          ✔ WhatsApp-first selling
+        </span>
+
+        <span>
+          ✔ Built for student vendors
+        </span>
+
+        <span>
+          ✔ Early access onboarding
+        </span>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- FEATURES -->
+
+<section class="section gray">
+
+  <div class="container">
+
+    <div class="section-title">
+
+      <h2>
+        Selling online shouldn’t feel chaotic
+      </h2>
+
+      <p>
+        UniMart Storefronts help student vendors organize products,
+        simplify ordering, and look more professional online.
+      </p>
+
+    </div>
+
+    <div class="grid">
+
+      <div class="card">
+
+        <h3>
+          One Clean Storefront
+        </h3>
+
+        <p>
+          Display products beautifully in one organized mobile-friendly page.
+        </p>
+
+      </div>
+
+      <div class="card">
+
+        <h3>
+          Easier Ordering
+        </h3>
+
+        <p>
+          Customers can order directly through WhatsApp without confusion.
+        </p>
+
+      </div>
+
+      <div class="card">
+
+        <h3>
+          Organized Selling
+        </h3>
+
+        <p>
+          Stop losing customers in scattered chats and random posts.
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- WAITLIST -->
+
+<section
+  class="section"
+  id="waitlist"
+>
+
+  <div class="container">
+
+    <div class="section-title">
+
+      <h2>
+        Join Early Access
+      </h2>
+
+      <p>
+        We’re onboarding a few student vendors first.
+      </p>
+
+    </div>
+
+    <div class="form-wrap">
+
+      <form
+        class="form"
+        id="form"
+      >
+
+        <!-- NAME -->
+
+        <div class="field">
+
+          <label>
+            1. What is your name?
+          </label>
+
+          <input
+            type="text"
+            id="name"
+            required
+          >
+
+        </div>
+
+        <!-- WHATSAPP -->
+
+        <div class="field">
+
+          <label>
+            2. WhatsApp Number
+          </label>
+
+          <input
+            type="tel"
+            id="whatsapp"
+            inputmode="numeric"
+            pattern="[0-9]*"
+            required
+          >
+
+        </div>
+
+        <!-- PRODUCTS -->
+
+        <div class="field">
+
+          <label>
+            3. What do you sell?
+          </label>
+
+          <div
+            class="checkbox-grid"
+            id="business-group"
+          >
+
+            <div class="checkbox-pill">
+              <input type="checkbox" id="food" value="Food">
+              <label for="food">Food</label>
+            </div>
+
+            <div class="checkbox-pill">
+              <input type="checkbox" id="fashion" value="Fashion">
+              <label for="fashion">Fashion</label>
+            </div>
+
+            <div class="checkbox-pill">
+              <input type="checkbox" id="thrift" value="Thrift">
+              <label for="thrift">Thrift</label>
+            </div>
+
+            <div class="checkbox-pill">
+              <input type="checkbox" id="skincare" value="Skincare">
+              <label for="skincare">Skincare</label>
+            </div>
+
+            <div class="checkbox-pill">
+              <input type="checkbox" id="tech" value="Tech">
+              <label for="tech">Tech</label>
+            </div>
+
+            <div class="checkbox-pill">
+              <input type="checkbox" id="services" value="Services">
+              <label for="services">Services</label>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- CHANNELS -->
+
+        <div class="field">
+
+          <label>
+            4. Where do you currently sell?
+          </label>
+
+          <div
+            class="checkbox-grid"
+            id="channel-group"
+          >
+
+            <div class="checkbox-pill">
+              <input type="checkbox" id="wa" value="WhatsApp">
+              <label for="wa">WhatsApp</label>
+            </div>
+
+            <div class="checkbox-pill">
+              <input type="checkbox" id="ig" value="Instagram">
+              <label for="ig">Instagram</label>
+            </div>
+
+            <div class="checkbox-pill">
+              <input type="checkbox" id="tt" value="TikTok">
+              <label for="tt">TikTok</label>
+            </div>
+
+            <div class="checkbox-pill">
+              <input type="checkbox" id="fb" value="Facebook">
+              <label for="fb">Facebook</label>
+            </div>
+
+            <div class="checkbox-pill">
+              <input type="checkbox" id="phy" value="Physical">
+              <label for="phy">Physical</label>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- PAIN -->
+
+        <div class="field">
+
+          <label>
+            5. Biggest challenge right now?
+          </label>
+
+          <textarea id="pain"></textarea>
+
+        </div>
+
+        <!-- PRICE -->
+
+        <div class="field">
+
+          <label>
+            6. What would you realistically pay monthly?
+          </label>
+
+          <select id="price">
+
+            <option value="">
+              Select
+            </option>
+
+            <option>
+              ₦1,000 - ₦3,000
+            </option>
+
+            <option>
+              ₦3,000 - ₦5,000
+            </option>
+
+            <option>
+              ₦5,000 - ₦10,000
+            </option>
+
+            <option>
+              ₦10,000+
+            </option>
+
+            <option>
+              I'm not sure yet
+            </option>
+
+          </select>
+
+        </div>
+
+        <!-- SUBMIT -->
+
+        <button
+          class="btn btn-primary"
+          type="submit"
+        >
+          Join Waitlist
+        </button>
+
+      </form>
+
+      <!-- SUCCESS -->
+
+      <div
+        class="success"
+        id="success"
+      >
+
+        <h3>
+          🎉 You're on the waitlist!
+        </h3>
+
+        <p>
+          We’ll contact you on WhatsApp soon.
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+  UniMart Storefronts • Built for student vendors
+</footer>
+
+<!-- FIREBASE -->
+
+<script type="module">
+
+/* ---------------- IMPORTS ---------------- */
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/12.13.0/firebase-app.js";
+
+import {
+  getFirestore,
+  collection,
+  addDoc
+}
+from "https://www.gstatic.com/firebasejs/12.13.0/firebase-firestore.js";
+
+/* ---------------- FIREBASE CONFIG ---------------- */
+
+const firebaseConfig = {
+
+  apiKey: "AIzaSyDrhZJTGi8yTXvsd1zB5b9K9ds0vWMrTaU",
+
+  authDomain: "storefront-leads.firebaseapp.com",
+
+  projectId: "storefront-leads",
+
+  storageBucket: "storefront-leads.firebasestorage.app",
+
+  messagingSenderId: "751096127330",
+
+  appId: "1:751096127330:web:3c02427131e3509ba9563b"
+
+};
+
+/* ---------------- INIT ---------------- */
+
+const app = initializeApp(firebaseConfig);
+
+const db = getFirestore(app);
+
+/* ---------------- SCROLL ---------------- */
+
+window.scrollToForm = function(){
+
+  document
+  .getElementById("waitlist")
+  .scrollIntoView({
+    behavior:"smooth"
+  });
+
+}
+
+/* ---------------- FORM SUBMIT ---------------- */
+
+document
+.getElementById("form")
+.addEventListener("submit", async function(e){
+
+  e.preventDefault();
+
+  const business = Array.from(
+    document.querySelectorAll(
+      '#business-group input:checked'
+    )
+  ).map(x => x.value);
+
+  const channels = Array.from(
+    document.querySelectorAll(
+      '#channel-group input:checked'
+    )
+  ).map(x => x.value);
+
+  const data = {
+
+    name:
+    document.getElementById("name").value,
+
+    whatsapp:
+    document.getElementById("whatsapp").value,
+
+    business,
+
+    channels,
+
+    pain:
+    document.getElementById("pain").value,
+
+    price:
+    document.getElementById("price").value,
+
+    source:
+    "waitlist_v1",
+
+    createdAt:
+    Date.now()
+
+  };
+
+  try{
+
+    await addDoc(
+      collection(db, "waitlist_leads"),
+      data
+    );
+
+    document
+    .getElementById("form")
+    .style.display = "none";
+
+    document
+    .getElementById("success")
+    .style.display = "block";
+
+  }
+
+  catch(error){
+
+    console.error(error);
+
+    alert(
+      "Something went wrong. Please try again."
+    );
+
+  }
+
+});
+
+</script>
+
+</body>
+</html>
